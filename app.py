@@ -32,7 +32,28 @@ def analyze_comment_batch(batch):
     model = genai.GenerativeModel('models/gemini-2.5-pro-preview-05-06') 
     
     numbered_comments = "\n".join([f"{idx+1}. {c}" for idx, c in enumerate(batch)])
-    prompt = f"""Analyze the sentiment for each comment in the following numbered list. Respond with a numbered list of the same size, where each item is ONLY one word: 'Positive', 'Negative', or 'Neutral'.\n\nCOMMENTS:\n{numbered_comments}"""
+    prompt = f"""
+        You are an expert sentiment analyst for YouTube comments.
+        Analyze the sentiment for each comment in the following numbered list.
+        - Respond with a numbered list of the same size.
+        - Each item in the list must be ONLY one word: 'Positive', 'Negative', or 'Neutral'.
+        - 'Positive' means the user is happy, thankful, or excited.
+        - 'Negative' means the user is critical, unhappy, or complaining.
+        - 'Neutral' means the user is asking a question or making a factual statement.
+
+        Here are some examples:
+        - Comment: "Wow, this is amazing! 🤩 Thank you so much!"
+        - Sentiment: Positive
+        - Comment: "The audio is a bit quiet, I had trouble hearing."
+        - Sentiment: Negative
+        - Comment: "What software did you use to edit this?"
+        - Sentiment: Neutral
+
+        Now, analyze the following comments:
+
+        COMMENTS:
+        {numbered_comments}
+        """
     
     response = model.generate_content(prompt)
     return response.text.strip().split('\n')
