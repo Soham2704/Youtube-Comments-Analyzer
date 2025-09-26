@@ -1,0 +1,47 @@
+/* --- Main Background --- */
+.stApp {
+    background-image: linear-gradient(120deg, #281d3c, #1a2a45, #0e1117);
+    background-attachment: fixed;
+    color: white;
+}
+
+/* --- Centered Title --- */
+div[data-testid="stTitle"] {
+    text-align: center;
+}
+
+/* --- Modern Input Box & Button --- */
+div[data-testid="stTextInput"] {
+    background-color: rgba(30, 30, 30, 0.5);
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 10px;
+}
+
+div[data-testid="stTextInput"] input {
+    border: none;
+    background: transparent;
+    color: white;
+}
+
+div[data-testid="stButton"] button {
+    background-color: #040463;
+    color: #fafbfc;
+    border-radius: 18px;
+    font-weight: bold;
+    width: 100%;
+    padding: 15px 3;
+}
+div[data-testid="stButton"] button:hover {
+    background-color: #DDDDDD;
+}
+
+/* --- Glass Container for Results --- */
+.glass-container {
+    background: rgba(40, 40, 40, 0.4);
+    backdrop-filter: blur(10px);
+    border-radius: 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    padding: 2rem;
+    margin-top: 2rem;
+}
